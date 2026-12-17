@@ -46,6 +46,7 @@ function marketIcon(cat){
  const clock=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'})
  function draw(d,s,busy,number){
   last=[d,s,busy,number]
+  const facet=window.drawServiceFilters?.(d,s,number,()=>draw(...last))||''
   if(!d){cache.clear();activeKey=null;root.onclick=null;if(busy&&quick&&!number&&view===0&&!stock.checked&&s.budget===9999){
      if(root.firstChild!==quick)root.replaceChildren(quick)
      for(const row of quick.children)row.hidden=(s.cat!=='全部'&&row.dataset.cat!==s.cat)||!row.textContent.toLowerCase().includes(s.q)
@@ -53,7 +54,7 @@ function marketIcon(cat){
      return
    }root.textContent=busy?'正在查询 16688…':'报价暂不可用，请稍后刷新。';return}
   if(d!==activeData){cache.clear();activeKey=null;activeData=d;root.replaceChildren()}
-  const filter=JSON.stringify([s,view,stock.checked,number])
+  const filter=JSON.stringify([s,view,stock.checked,number,facet])
   if(filter!==lastFilter){pageSize=30;opened='';lastFilter=filter}
   const token=filter+':'+pageSize
   if(token===activeKey)return
@@ -62,13 +63,13 @@ function marketIcon(cat){
   if(saved){if(activePanel!==saved.node){if(activePanel)activePanel.hidden=true;saved.node.hidden=false;activePanel=saved.node}root.onclick=saved.click;id('directStatus').textContent=saved.status;return}
   if(!number&&d.checked===d.total&&observed!==d){observed=d;observe(d)}
   const stamp=clock.format(d.at)
-  const offers=d.goods.filter(g=>(s.cat==='全部'||g.category===s.cat)&&(!stock.checked||!avail(g))&&(s.budget===9999||g.price<=s.budget)&&(!s.q||[g.category,g.label,g.spec,g.no,g.shop,shop(g),g.name].join(' ').toLowerCase().includes(s.q)))
+  const offers=d.goods.filter(g=>(!facet||(g.facet||g.label)===facet)&&(s.cat==='全部'||g.category===s.cat)&&(!stock.checked||!avail(g))&&(s.budget===9999||g.price<=s.budget)&&(!s.q||[g.category,g.label,g.spec,g.no,g.shop,shop(g),g.name].join(' ').toLowerCase().includes(s.q)))
   const groups=group(offers,view===0?key:view===1?g=>g.no:g=>g.shop)
   if(!s.sort&&view!==2){const order=['ChatGPT','Claude','Gemini','Grok','邮箱','接码','其他'];groups.sort(([a],[b])=>order.indexOf(a.category)-order.indexOf(b.category)||avail(a)-avail(b)||a.price-b.price)}
   if(s.sort)groups.sort((a,b)=>(a[0].price-b[0].price)*s.sort)
-  id('directStatus').textContent='更新于 '+stamp+' · '+group(offers,key).length+' 种商品 · '+offers.length+' 条报价 · '+(number?'商品编号直查':'已查 '+d.checked+'/'+d.total+' 家店铺')+(d.pending?' · 正在加载更多店铺…':' · 每分钟刷新')
+  id('directStatus').textContent='更新于 '+stamp+' · '+group(offers,key).length+' 种商品 · '+offers.length+' 条报价 · '+new Set(offers.map(g=>g.shop)).size+' 家匹配商家 · '+(number?'商品编号直查':'已查 '+d.checked+'/'+d.total+' 家店铺')+(d.pending?' · 正在加载更多店铺…':' · 每分钟刷新')
   if(!groups.length&&d.pending){cache.clear();root.textContent='正在核对其余店铺…';root.onclick=null;return}
-  if(!groups.length){root.onclick=null;cache.clear();root.innerHTML='<div class="noOffers">'+(number?'未找到匹配的订阅商品。':s.q||stock.checked||s.budget!==9999?'暂无匹配报价，请调整筛选条件。':'已查店铺暂无'+esc(({邮箱:'邮箱订阅',接码:'短信接收测试服务'})[s.cat]||'此类商品')+'。')+' 可输入 16688 商品编号直查。</div>';return}
+  if(!groups.length){root.onclick=null;cache.clear();root.innerHTML='<div class="noOffers">'+(number?'未找到匹配的订阅商品。':facet||s.q||stock.checked||s.budget!==9999?'暂无匹配报价，请调整筛选条件。':'已查店铺暂无'+esc(({邮箱:'邮箱订阅',接码:'收件或短信服务'})[s.cat]||'此类商品')+'。')+' 可输入 16688 商品编号直查。</div>';return}
   const headers=view===2?['卡网商家','平台数','最低价','有货 / 报价','最低价商品','最近更新']:view===1?['商品报价','平台','单价','质保标注','库存','商家','最近更新']:['标准商品','平台','最低价','质保最低价','近 7 天走势','有货 / 报价','最低渠道','最近更新']
   const body=groups.slice(0,pageSize).map((gs,i)=>{
    const g=gs[0],n=gs.filter(x=>!avail(x)).length,w=gs.find(x=>x.warranty&&avail(x)===avail(g)&&!x.out)
@@ -81,7 +82,7 @@ function marketIcon(cat){
    return '<tr data-i="'+i+'">'+cells.map((v,j)=>'<td data-title="'+headers[j]+'">'+v+'</td>').join('')+'</tr>'+(open?'<tr class="subrow"><td colspan="'+cells.length+'">'+details(gs)+'</td></tr>':'')
   }).join('')
   if(activePanel)activePanel.hidden=true
-  if(!root.childElementCount)root.textContent=''
+  if(!root.childElementCount||root.querySelector('.noOffers'))root.textContent=''
   const panel=document.createElement('div');root.append(panel);activePanel=panel
   panel.innerHTML='<table class="quotes"><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'
   if(groups.length>pageSize){

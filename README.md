@@ -21,6 +21,12 @@
 | 看懂充值优惠 | [中转成本](https://aibij.top/api-prices/#relay) | 自填充值金额、到账额度和扣费倍率 |
 | 查 Codex 公告 | [重置动态](https://aibij.top/#resetBox) | 北京时间、原文和历史公告，个人额度以账号显示为准 |
 
+## 分类查询
+
+[邮箱](https://aibij.top/channels/?platform=邮箱) · [接码](https://aibij.top/channels/?platform=接码) · [其他](https://aibij.top/channels/?platform=其他)
+
+从 49 家指定店铺分 10 批读取商品。按品牌和收件方式筛选，链接可保留所选类型。店铺匹配数按实时响应去重计数。短信按段资费和邮箱官方价目单独展示，不参与店铺报价和库存统计。
+
 ## 示例 · 一次对账
 
 假设一段时间内输入 100 万、输出 20 万 Token，单价分别为每百万 2 美元和 10 美元。官方费用为 `1 × 2 + 0.2 × 10 = 4` 美元。
@@ -36,6 +42,7 @@ git clone https://github.com/Wintbun/ShengDingAI.git
 cd ShengDingAI
 node build.cjs
 node tests/pricing.cjs
+node tests/categories.cjs
 node preview.cjs
 ```
 

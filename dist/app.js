@@ -11,7 +11,22 @@ const link=(u,t,c='')=>`<a href="${u}" target="_blank" rel="noopener noreferrer"
 const go=d=>referrals[d[0]]?link(referrals[d[0]],'官网 · 推广','primary'):link(url(d),'访问官网','primary')
 let activeDialog=null
 function show(s,refresh=null){activeDialog=refresh;$('bodybox').innerHTML=s;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
-function home(i){$('onlyStock').checked=false;mode=i;cat='全部';$('query').value='';$('budget').selectedIndex=$('sort').selectedIndex=0;render()}
+function readPlatform(){
+ const p=new URL(location.href).searchParams.get('platform')
+ return Object.values(directGoods).slice(0,7).includes(p)?p:null
+}
+cat=readPlatform()||cat
+function chooseCategory(c){
+ const url=new URL(location.href)
+ url.searchParams.delete('type')
+ if(c==='全部')url.searchParams.delete('platform')
+ else url.searchParams.set('platform',c)
+ if(Object.hasOwn(directGoods,url.hash.slice(1)))url.hash=''
+ if(url.href!==location.href)history.pushState(null,'',url)
+ cat=c;render()
+}
+window.addEventListener('popstate',()=>{cat=readPlatform()||directGoods[location.hash.slice(1)]||'全部';mode=0;render()})
+function home(i){$('onlyStock').checked=false;mode=i;cat='全部';$('query').value='';$('budget').selectedIndex=$('sort').selectedIndex=0;chooseCategory('全部')}
 function toggle(a,x){a.includes(x)?a.splice(a.indexOf(x),1):a.push(x)}
 function save(i){toggle(fav,items[i][0]);try{localStorage.favs=JSON.stringify(fav)}catch{}render()}
 function pick(i){if(!chosen.includes(i)&&chosen.length>=3)return show('<h2>最多同时对比 3 款</h2><p>请先移除一款工具。</p>'+chosen.map(j=>`<div class="row">${items[j][1]}<button class="secondary" onclick="pick(${j});modal.close()">移除</button></div>`).join(''));if(!chosen.includes(i))plans[i]=list.find(r=>r.i===i)?.k||0;toggle(chosen,i);render()}
@@ -19,7 +34,7 @@ const cardCache=new Map()
 function render(){
 $('count').textContent=fav.length||'';$('rate').textContent=rateLabel()
 document.querySelectorAll('nav button,#saved').forEach((e,i)=>e.classList.toggle('on',i===(mode===2?3:mode)))
-if(!$('cats').childElementCount)$('cats').innerHTML=['全部',...Object.values(directGoods).slice(0,7)].map(c=>`<button class="${cat===c?'on':''}" onclick="cat='${c}';render()">${marketIcon(c)}${c}</button>`).join('')
+if(!$('cats').childElementCount)$('cats').innerHTML=['全部',...Object.values(directGoods).slice(0,7)].map(c=>`<button class="${cat===c?'on':''}" onclick="chooseCategory('${c}')">${marketIcon(c)}${c}</button>`).join('')
 for(const btn of $('cats').children)if(btn.classList.contains('on')!==(btn.textContent===cat))btn.classList.toggle('on')
 let q=$('query').value.trim().toLowerCase()
 list=[]
@@ -41,7 +56,7 @@ const hide=direct&&!list.length
 $('cards').style.display=hide?'none':''
 $('heading').parentElement.hidden=hide
 $('heading').parentElement.style.display=hide?'none':''
-window.__radarRender?.({cat,q,sort:+$('sort').value,budget:+$('budget').value})
+window.__radarRender?.({cat:direct?cat:'全部',q,sort:+$('sort').value,budget:+$('budget').value})
 }
 function channel(d){
 const key=d[0]==='perplexity'?'other':directGoods[d[0]]?d[0]:null

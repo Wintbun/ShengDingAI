@@ -30,7 +30,7 @@ cards+='<article><h3><a href="'+path+'index.html">'+name+'</a></h3><p>'+desc+'</
 }
 const catalog=JSON.parse(read('../edge-functions/api/goods.js').split('const types=')[1].split('const selected')[0].trim())
 const directory=catalog.map(([cat,title,spec])=>'<div data-cat="'+cat+'"><b>'+title+'</b><small>'+spec+'</small><span>正在查价…</span></div>').join('')
-const home=read('index.html').replace(/<div id="directResults">[\s\S]*?<\/div><\/div>\s*<div class="row title"/,'<div id="directResults"><div class="quickList">'+directory+'</div></div></div>\n<div class="row title"').replace(/<div id="cards">[\s\S]*?<footer>/,'<div id="cards">'+cards+'</div><footer>').replace(/<link rel="canonical"[^>]*>/g,'').replace('<title>','<link rel="canonical" href="'+base+'"><title>')
+const home=read('index.html').replace(/<div id="directResults">[\s\S]*?<\/div><\/div>\s*<div id="servicePrices"/,'<div id="directResults"><div class="quickList">'+directory+'</div></div></div>\n<div id="servicePrices"').replace(/<div id="cards">[\s\S]*?<footer>/,'<div id="cards">'+cards+'</div><footer>').replace(/<link rel="canonical"[^>]*>/g,'').replace('<title>','<link rel="canonical" href="'+base+'"><title>')
 write('index.html',home)
 const {render,note,groups}=require('./channels.cjs')
 paths.push('channels/','about/','guides/','api-prices/')

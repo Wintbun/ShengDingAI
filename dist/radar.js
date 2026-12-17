@@ -37,7 +37,7 @@
    for(const box of document.querySelectorAll('[data-goods]'))show(box,box.dataset.goods)
  }
  let recent=null,received=0,controller
- const storageKey='aibij:shops:v39'
+ const storageKey='aibij:shops:v49'
  function valid(d){
    return d&&Number.isFinite(d.at)&&d.checked>0&&Array.isArray(d.goods)&&d.goods.every(g=>/^G\d{8}$/.test(g.no)&&/^S\d+$/.test(g.shop)&&Number.isFinite(g.price)&&g.price>0)
  }
@@ -69,7 +69,7 @@
      if(seq!==current)return
      data=result||null
    }else{
-     const parts=[],pages=8
+     const parts=[],pages=10
      let next=0,painted=!!data,timer=0
      const warm=!!data
      function merge(pending){

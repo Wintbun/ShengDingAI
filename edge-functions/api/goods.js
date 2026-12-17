@@ -1,5 +1,5 @@
-const shops=["S686646","S482826","S569657","S534856","S294441","S652516","S511970","S402946","S624028","S169269","S673812","S198243","S741986","S603222","S974686","S692880","S747438","S851313","S728287","S340751","S382980","S122191","S335138","S969433","S837672","S545395","S764490","S162540","S571979","S494609","S576110","S696903","S470186","S237447","S557052","S939963","S706355","S783117","S909910"]
-const storeNames={"S652516":"AI24h","S511970":"小阳ai","S402946":"凌创","S624028":"AI-Club","S169269":"小火车AI","S673812":"橙子卡网","S198243":"鲸鱼","S741986":"SIMON的AI小铺","S603222":"勇闯AI","S974686":"小久","S692880":"商家2222","S747438":"AI源头小铺","S851313":"Tiger AI","S728287":"AI渠道供货商","S340751":"ai 智能","S382980":"an的小铺","S122191":"源头Ai供应","S335138":"AI贝贝","S969433":"Gemini 小当家","S837672":"逐梦AI","S545395":"土豆AI小铺","S764490":"小北AI","S162540":"低价AI代冲","S571979":"小小杂货铺","S494609":"开放ai","S576110":"星生智充小铺","S696903":"顾德曼AI","S470186":"ai小余","S237447":"有求必应的打工人","S557052":"极客AI小店","S939963":"棱镜","S706355":"小沈AI","S783117":"小猫AI工作室","S909910":"S909910"}
+const shops=["S686646","S482826","S569657","S534856","S294441","S652516","S511970","S402946","S624028","S169269","S673812","S198243","S741986","S603222","S974686","S692880","S747438","S851313","S728287","S340751","S382980","S122191","S335138","S969433","S837672","S545395","S764490","S162540","S571979","S494609","S576110","S696903","S470186","S237447","S557052","S939963","S706355","S783117","S909910","S873149","S677698","S981664","S120443","S914046","S396961","S885510","S665466","S532328","S819399"]
+const storeNames={"S652516":"AI24h","S511970":"小阳ai","S402946":"凌创","S624028":"AI-Club","S169269":"小火车AI","S673812":"橙子卡网","S198243":"鲸鱼","S741986":"SIMON的AI小铺","S603222":"勇闯AI","S974686":"小久","S692880":"商家2222","S747438":"AI源头小铺","S851313":"Tiger AI","S728287":"AI渠道供货商","S340751":"ai 智能","S382980":"an的小铺","S122191":"源头Ai供应","S335138":"AI贝贝","S969433":"Gemini 小当家","S837672":"逐梦AI","S545395":"土豆AI小铺","S764490":"小北AI","S162540":"低价AI代冲","S571979":"小小杂货铺","S494609":"开放ai","S576110":"星生智充小铺","S696903":"顾德曼AI","S470186":"ai小余","S237447":"有求必应的打工人","S557052":"极客AI小店","S939963":"棱镜","S706355":"小沈AI","S783117":"小猫AI工作室","S909910":"S909910","S873149":"谷邮超市","S677698":"大个儿","S981664":"AI客栈","S120443":"AI小小店","S914046":"lzz_Codex小铺","S396961":"AI小墨","S885510":"星星Ai","S665466":"金刚AI","S532328":"Moming AI","S819399":"极客AI数字小铺"}
 const types=[["ChatGPT","Codex 额度充值","250 点","81299674","250"],
 ["ChatGPT","Codex 额度充值","500 点","10681612","500"],
 ["ChatGPT","Codex 额度充值","1,000 点","79153780 73148493 65697132","1000"],
@@ -34,20 +34,50 @@ const types=[["ChatGPT","Codex 额度充值","250 点","81299674","250"],
 ["Gemini","Gemini Pro","3 个月 · 充值或兑换","45997601 31922253 97249811 53133514 60569463 75836008 98443579 80107787","gemini"]]
 const selected={}
 for(const [cat,title,spec,ids,pattern] of types)for(const id of ids.split(' '))selected['G'+id]=[cat,title,new RegExp(pattern,'i'),spec]
+function serviceRule(title){
+ const name=title.normalize('NFKC').replace(/[\u200b-\u200f]/g,'').trim()
+ if(/教程|注册方法|改区方法|扫码解决|邀请自己|邀请邮箱|手工创建|直登号|靓号|普呺|普号|新号|新呺|批量管理|风控|代扫|扫码登录|卡验证|过验证|已验证|代注册|解限|一验|二验|白号|账号买卖|成品|代过|解封|实名|人脸|绕过|批量注册|养号|盗号|密保|令牌|密码|首登|手搓|改绑|解锁|KYC|2FA|oauth|cookie|access.token|refresh.token|未接码|未接马/i.test(name))return
+ const sms=/接[码碼马]|接收短信|短信接收|短信测试|短信通知包|企业短信|短信服务|短信套餐|SMS\s*(?:收|测试|服务|inbound)/i.test(name)
+ const mail=/邮箱|邮件服务|gmail|outlook|hotmail|icloud\s*mail|proton\s*mail|zoho\s*mail|fastmail|gmx\./i.test(name)
+ if(sms||mail){
+  if(/批发|代验|代收验证码|注册专用|已注册|老号|出售|账[户号]|封号|绑卡|接码平台|接码号|拉新|送邮箱|带邮箱|自备邮箱|自带邮箱|含邮箱/.test(name))return
+  const platforms=[['OpenAI / ChatGPT',/openai|chatgpt|codex/i],['Google / Gemini',/google|谷歌|gemini/i],['Claude / Anthropic',/claude|anthropic/i],['Cursor',/cursor/i],['Instagram / Threads',/instagram|threads/i],['Meta / Muse',/meta|muse/i],['Telegram',/telegram/i],['WhatsApp',/whatsapp/i],['Microsoft',/microsoft|微软/i]]
+  const emails=[['Gmail',/gmail|谷歌邮箱|google mail/i],['Outlook / Hotmail',/outlook|hotmail|微软/i],['iCloud 邮箱',/icloud/i],['教育邮箱',/教育|edu\b/i],['企业邮箱',/企业|域名|workspace/i],['Proton Mail',/proton/i],['QQ 邮箱',/qq邮箱/i],['网易邮箱',/163|126|网易/]]
+  if(!sms&&!/邮箱|邮件|mail\s*(?:plus|pro|订阅|续费)|扩容/i.test(name))return
+  if(!sms&&/chatgpt|claude|gemini|codex|grok|antigravity/i.test(name)&&!/邮箱订阅|邮箱续费|邮箱扩容/i.test(name))return
+  const target=sms&&mail?name.split(/[（(]/)[0]:name
+  const platform=!sms&&/教育|edu\b/i.test(name)?'教育邮箱':(sms?platforms:emails).find(([,pattern])=>pattern.test(target))?.[0]
+  if(sms){
+   const method=mail&&!/短信|手机|手机号/.test(name)?'邮箱收件':/短信|手机/.test(name)?'短信接收':'接码服务'
+   const box=/icloud/i.test(name)?'iCloud 邮箱':emails.find(([,pattern])=>pattern.test(name))?.[0]
+   const spec=method==='邮箱收件'&&box&&/短效|长效/.test(name)?box+' · '+name.match(/短效|长效/)[0]:name.slice(0,80)
+   return ['接码',(platform||'通用')+' · '+method,/./,spec,method==='邮箱收件'&&box?box+' 收件':(platform||'通用')+' '+method]
+  }
+  if(/kiro|team|github|席位|刷量|买号|独立环境|[0-9]+个|号源|教育认证/i.test(name))return
+  return ['邮箱',platform||'其他邮箱',/./,name.slice(0,80)]
+ }
+ if(/账号|注册|转让|登录|共享号|永久号|g.?rok|谷歌号|gpt|gemini|claude/i.test(name))return
+ const tools=[['即梦 AI',/即梦|dreamina/i],['剪映',/剪映|capcut/i],['Suno',/\bsuno\b/i],['Cursor',/cursor/i],['Kiro',/\bkiro\b/i],['Windsurf',/windsurf/i],['Perplexity',/perplexity/i],['Notion',/notion/i],['多邻国',/duolingo|多邻国/i],['Midjourney',/midjourney/i],['Canva',/canva|可画/i],['可灵 AI',/可灵|kling/i],['豆包',/豆包/],['Kimi',/kimi/i],['千问',/千问|qwen/i],['MiniMax',/minimax/i],['Qoder',/qoder/i],['Copilot',/copilot/i],['Figma',/figma/i],['ElevenLabs',/elevenlabs/i],['HeyGen',/heygen/i],['Spotify',/spotify/i],['YouTube',/youtube/i],['Telegram Premium',/telegram premium|电报会员/i],['礼品卡',/礼品卡|gift card/i]]
+ if(/三合一|gork|捆绑/i.test(name))return
+ const tool=tools.find(([,pattern])=>pattern.test(name))?.[0]
+ if(!tool||!/会员|订阅|充值|直充|续费|月卡|季卡|年卡|兑换|礼品卡|gift card|套餐|积分|点数|额度|premium/i.test(name))return
+ const plan=name.match(/(基础|标准|高级)会员/),term=name.match(/年卡|月卡|周卡|7天/)
+ const spec=tool==='即梦 AI'&&plan&&term&&!/\d+个月|\d+年|季度|半年|\d+月卡|积分|点数/.test(name)?plan[0]+' · '+({'周卡':'7 天','7天':'7 天'}[term[0]]||term[0]):name.slice(0,70)
+ return ['其他',tool,/./,spec]
+}
 function normalize(g,shop,single=false){
  const no=g.goods_no,name=String(g.name||''),price=Number(g.price)
  if(!/^G\d{8}$/.test(no)||!Number.isFinite(price)||price<=0||/成品号|登录凭|令牌|白号|代过|绕过|接码平台|账号出售|批量注册/.test(name))return
- let rule=selected[no]
- if(!rule && /企业邮箱续费|域名邮箱订阅|邮箱会员充值/.test(name))rule=['邮箱','邮箱服务',/邮箱/]
- if(!rule && /企业短信套餐|短信通知包|短信测试套餐|短信接收测试/.test(name))rule=['接码','短信服务',/短信/]
+ let rule=selected[no]||serviceRule(name)
  if(!rule&&single&&/订阅|月卡|年卡|会员|充值|续费|套餐/i.test(name)){
    const category=['ChatGPT','Claude','Gemini','Grok','邮箱','接码'].find(c=>name.toLowerCase().includes(c.toLowerCase()))||'其他'
    if(!/邮箱|接码|验证码|收码|成品|账[号户]|注册|密保|短信|解封|解锁|2FA|oauth/i.test(name))rule=[category,name.slice(0,48),/./]
  }
  if(!rule||!rule[2].test(name))return
  const n=g.stock_available_quantity,qty=Number.isInteger(n)&&n>=0?n:null
- return {no,shop,store:storeNames[shop],category:rule[0],label:rule[1],spec:rule[3]||"按商品说明",warranty:/质保订阅|订阅质保|质保\s*(一个月|\d+天)|月卡质保|[（(]保订阅/.test(name)&&!/不质保订阅|无质保/.test(name),name:name.slice(0,160),price,qty,out:g.stock_available_status==='out'||qty===0,limit:Math.max(1,Number(g.limit_quantity)||1)}
+ return {no,shop,store:storeNames[shop],category:rule[0],facet:rule[4]||(rule[1]==='Notion Business'?'Notion':rule[1]),label:rule[1],spec:rule[3]||"按商品说明",warranty:/质保订阅|订阅质保|质保\s*(一个月|\d+天)|月卡质保|[（(]保订阅/.test(name)&&!/不质保订阅|无质保/.test(name),name:name.slice(0,160),price,qty,out:g.stock_available_status==='out'||qty===0,limit:Math.max(1,Number(g.limit_quantity)||1)}
 }
+const priority=new Map(Object.keys(selected).map((n,i)=>[n,i]))
 async function list(shop_no){
  const res=await fetch('https://www.16688.com.cn/shopApi/goods/list',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({shop_no})})
  if(!res.ok)throw Error()
@@ -72,5 +102,5 @@ export async function onRequestGet({request}){
  const subset=shops.slice(page*5,page*5+5)
  const batches=await Promise.all(subset.map(s=>list(s).catch(()=>null)))
  const ok=batches.filter(Boolean)
- return new Response(JSON.stringify({at:Date.now(),batch:+page,pages:Math.ceil(shops.length/5),checked:ok.length,total:shops.length,goods:ok.flat().sort((a,b)=>Object.keys(selected).indexOf(a.no)-Object.keys(selected).indexOf(b.no))}),{status:ok.length?200:502,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':ok.length?'public, max-age=25, s-maxage=40':'no-store'}})
+ return new Response(JSON.stringify({at:Date.now(),batch:+page,pages:Math.ceil(shops.length/5),checked:ok.length,total:shops.length,goods:ok.flat().sort((a,b)=>(priority.get(a.no)??999)-(priority.get(b.no)??999))}),{status:ok.length?200:502,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':ok.length?'public, max-age=25, s-maxage=40':'no-store'}})
 }
