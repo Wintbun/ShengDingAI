@@ -22,7 +22,7 @@ return '<tr><td>'+plan+'</td><td>'+month+'</td><td>'+annual+'</td></tr>'
 }).join('')
 const math=plans.filter(p=>p[1]&&p[2]).map(([plan,m,y])=>'<p>'+plan+' 按月连续订阅一年共 '+currency+(12*m)+'，年付节省 '+currency+(m*12-y)+'。预计使用 '+(Math.floor(y/m)+1)+' 个月或更久，年付更划算。</p>').join('')
 const title=name+' 套餐价格与订阅建议'
-const page=head(title+' | 省订 AI',desc+'。'+tip,path)+'<article><h1>'+title+'</h1><p>'+desc+' · '+(ios?'中国区 iOS':'海外官网')+'</p><div class="scroll"><table><tr><th>套餐</th><th>月费</th><th>年费</th></tr>'+details+'</table></div><h2>怎么选</h2>'+math+'<p>'+tip+'</p><small>2026 年 12 月 16 日核价。年付为一次性支付，价格及地区限制以官方结算页为准。</small><p><a href="'+src+'">核对官方价格</a>　<a href="https://'+site+'">访问官网</a></p><a class="primary" href="../index.html">对比其他工具</a></article><footer><a href="/api-prices/">API 比价</a>　<a href="/guides/">使用指南</a>　<a href="/about/#tech">微信支持</a>　<a href="/about/#qq">QQ 群</a>　<a href="/about/#feedback">反馈建议</a>　<a href="/about/#terms">免责声明</a>　<a href="/about/#support">打赏与支持</a>　<a href="/about/#sponsor">广告与赞助</a><a href="https://github.com/Wintbun/ShengDingAI" target="_blank" rel="noopener">GitHub ↗</a></footer></main></html>'
+const page=head(title+' | 省订 AI',desc+'。'+tip,path)+'<article><h1>'+title+'</h1><p>'+desc+' · '+(ios?'中国区 iOS':'海外官网')+'</p><div class="scroll"><table><tr><th>套餐</th><th>月费</th><th>年费</th></tr>'+details+'</table></div><h2>怎么选</h2>'+math+'<p>'+tip+'</p><small>2026 年 12 月 16 日核价。年付为一次性支付，价格及地区限制以官方结算页为准。</small><p><a href="'+src+'">核对官方价格</a>　<a href="https://'+site+'">访问官网</a></p><a class="primary" href="../index.html">对比其他工具</a></article><footer><a href="/monthly/">月付年付计算器</a>　<a href="/api-prices/">API 比价</a>　<a href="/guides/">使用指南</a>　<a href="/about/#tech">微信支持</a>　<a href="/about/#qq">QQ 群</a>　<a href="/about/#feedback">反馈建议</a>　<a href="/about/#terms">免责声明</a>　<a href="/about/#support">打赏与支持</a>　<a href="/about/#sponsor">广告与赞助</a><a href="https://github.com/Wintbun/ShengDingAI" target="_blank" rel="noopener">GitHub ↗</a></footer></main></html>'
 const {render,note}=require('./channels.cjs')
 const block=directGoods[id]?'<h2>第三方购买渠道</h2>'+note+render(id,directGoods[id])+'<p><a href="../channels/index.html">全部购买渠道</a></p>':''
 write(path+'index.html',page.replace('<a class="primary" href="../index.html">',block+'<a class="primary" href="../index.html">'))
@@ -33,9 +33,10 @@ const directory=catalog.map(([cat,title,spec])=>'<div data-cat="'+cat+'"><b>'+ti
 const home=read('index.html').replace(/<div id="directResults">[\s\S]*?<\/div><\/div>\s*<div id="servicePrices"/,'<div id="directResults"><div class="quickList">'+directory+'</div></div></div>\n<div id="servicePrices"').replace(/<div id="cards">[\s\S]*?<footer>/,'<div id="cards">'+cards+'</div><footer>').replace(/<link rel="canonical"[^>]*>/g,'').replace('<title>','<link rel="canonical" href="'+base+'"><title>')
 write('index.html',home)
 const {render,note,groups}=require('./channels.cjs')
-paths.push('channels/','about/','guides/','api-prices/')
+paths.push('channels/','about/','guides/','api-prices/','monthly/')
 fs.mkdirSync('channels',{recursive:true})
 write('channels/index.html',home.replace('<title>','<base href="/"><title>').replace(/<title>.*?<\/title>/,'<title>卡网订阅比价 · 省订 AI</title>').replace('href="'+base+'"','href="'+base+'channels/"'))
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(p=>'<url><loc>'+base+p+'</loc></url>').join('\n')+'</urlset>')
+require('./seo.cjs')(paths)
 console.log(paths.length,'pages')

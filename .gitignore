@@ -13,3 +13,5 @@ dist/sitemap.xml
 dist/robots.txt
 *.zip
 *.log
+
+!dist/monthly/index.html

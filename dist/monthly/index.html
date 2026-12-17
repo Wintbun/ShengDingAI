@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 会员月付还是年付划算？订阅费用计算器 | 省订 AI</title><meta name="description" content="输入月费、年费和预计使用月数，算出 AI 会员月付与年付的总差价和回本月份。支持按自己的实际结算价计算，无需注册。"><!--seo--><meta property="og:type" content="website"><meta property="og:site_name" content="省订 AI"><meta property="og:title" content="AI 会员月付还是年付划算？订阅费用计算器 | 省订 AI"><meta property="og:description" content="输入月费、年费和预计使用月数，算出 AI 会员月付与年付的总差价和回本月份。支持按自己的实际结算价计算，无需注册。"><meta property="og:url" content="https://aibij.top/monthly/"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://aibij.top/monthly/#page","url":"https://aibij.top/monthly/","name":"AI 会员月付还是年付划算？订阅费用计算器 | 省订 AI","description":"输入月费、年费和预计使用月数，算出 AI 会员月付与年付的总差价和回本月份。支持按自己的实际结算价计算，无需注册。","inLanguage":"zh-CN","isPartOf":{"@id":"https://aibij.top/#website"},"relatedLink":"https://github.com/Wintbun/ShengDingAI"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"省订 AI","item":"https://aibij.top/"},{"@type":"ListItem","position":2,"name":"AI 会员月付还是年付划算？订阅费用计算器","item":"https://aibij.top/monthly/"}]}]}</script><!--endseo--><link rel="canonical" href="https://aibij.top/monthly/">
+
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;font:16px/1.75 system-ui,sans-serif;color:#18253b}main{width:min(760px,92%);margin:30px auto 72px}a{color:#5937c1;text-underline-offset:4px}h1{font-size:clamp(25px,5vw,38px);line-height:1.3;margin-bottom:12px}p{color:#48596e}article{background:white;border-radius:18px;padding:clamp(16px,4vw,32px);border:1px solid #e2e6ef}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-weight:600}input{width:100%;min-width:0;font:inherit;border-radius:10px;border:1px solid #cfd7e4;padding:10px;color:#201947;accent-color:#603fd7}input[type=range]{padding:0;margin:18px 0}output{display:block;font-size:23px;color:#5432bc;font-weight:700;padding:16px;background:#f2efff;border-radius:12px}#monthsLabel{display:block;margin:20px 0 0}small{color:#596780}h2{margin-bottom:5px;font-size:20px}footer{display:flex;gap:18px;flex-wrap:wrap;margin:28px 0}button{background:#fff;border:1px solid #d3cbea;color:#5630c5;border-radius:10px;font:inherit;padding:7px 14px;cursor:pointer}
+</style>
+<main><a href="/">← 省订 AI</a><h1>月付还是年付，哪种更划算？</h1><p>按未来一年里真正会用的月数计算。月费和年费请用同一种货币，年费填一次结清的总额。</p>
+<article><div class="fields"><label>每月价格<input id="monthly" type="number" value="20" min="0" step="0.01" max="10000000"></label><label>全年价格<input id="annual" type="number" value="180" min="0" step="0.01" max="10000000"></label></div>
+<label id="monthsLabel">预计使用 <b id="n">6</b> 个月<input id="months" type="range" min="1" max="12" value="6"></label>
+<output id="decision" aria-live="polite">月付省 60</output><p id="breakdown">月付合计 120，年付合计 180。用满 9 个月时两者持平。</p><button id="reset">恢复示例</button> <small>示例价格，可随时修改</small></article>
+<h2>年付打了折，为什么月付还能省钱？</h2><p>假设一款 AI 工具月付 20，年付 180。连续使用 12 个月，年付比月付少花 60。如果项目只做半年，月付只需 120，反而少花 60。两种选择的分界点是年费除以月费，也就是 9 个月。</p>
+<h2>先核对哪些费用？</h2><p>确认两档套餐的用量、席位和功能相同，再计入税费与支付手续费。首月优惠、不可退款的年费、自动续费和按量收费的 API 要单独核算。这个计算器按月费固定、可逐月停订计算。所有输入只在浏览器内使用。</p>
+<footer><a href="/#official">查官方套餐</a><a href="/api-prices/">算 API 成本</a><a href="/guides/">使用指南</a><a href="https://github.com/Wintbun/ShengDingAI">GitHub ↗</a></footer></main>
+<script>
+const el=id=>document.getElementById(id)
+function update(){
+ const m=el('monthly'),y=el('annual'),t=+el('months').value
+ el('n').textContent=t
+ if([m,y].some(v=>!v.value||!v.validity.valid)){el('decision').textContent='请输入有效的非负价格，最多两位小数。';el('breakdown').textContent='';return}
+ const unit=Math.round(+m.value*100),annual=Math.round(+y.value*100),cost=unit*t
+ const fmt=x=>(x/100).toLocaleString('zh-CN',{maximumFractionDigits:2})
+ el('decision').textContent=cost===annual?'两种方式同价':(cost<annual?'月付':'年付')+'省 '+fmt(Math.abs(cost-annual))
+ const first=unit?Math.floor(annual/unit)+1:13
+ const tip=unit&&annual>0&&annual%unit===0&&annual/unit<=12?'使用 '+annual/unit+' 个月时两者持平。':''
+ el('breakdown').textContent='月付合计 '+fmt(cost)+'，年付合计 '+fmt(annual)+'。'+tip+(first<=12?'从第 '+first+' 个月起年付更省。':'一年内年付没有价格优势。')
+}
+document.querySelectorAll('input').forEach(i=>i.oninput=update)
+el('reset').onclick=()=>{document.querySelectorAll('input').forEach(i=>i.value=i.defaultValue);update()}
+update()
+</script></html>

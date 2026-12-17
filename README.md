@@ -2,9 +2,9 @@
 
 # 省订 AI · ShengDingAI
 
-**同一个 AI 工具，按月订阅、按量调用，分别要花多少钱？**
+**AI 订阅比价与 API 费用计算器 · AI subscription comparison & LLM cost calculator**
 
-[在线比价](https://aibij.top/) · [API 计算器](https://aibij.top/api-prices/) · [使用指南](https://aibij.top/guides/) · [价格纠错](https://github.com/Wintbun/ShengDingAI/issues/new?template=price.md) · [交流社区](https://aibij.top/about/#qq)
+[在线比价](https://aibij.top/) · [月付年付计算器](https://aibij.top/monthly/) · [API 计算器](https://aibij.top/api-prices/) · [使用指南](https://aibij.top/guides/) · [价格纠错](https://github.com/Wintbun/ShengDingAI/issues/new?template=price.md) · [交流社区](https://aibij.top/about/#qq)
 
 </div>
 
@@ -26,6 +26,10 @@
 [邮箱](https://aibij.top/channels/?platform=邮箱) · [接码](https://aibij.top/channels/?platform=接码) · [其他](https://aibij.top/channels/?platform=其他)
 
 从 49 家指定店铺分 10 批读取商品。按品牌和收件方式筛选，链接可保留所选类型。店铺匹配数按实时响应去重计数。短信按段资费和邮箱官方价目单独展示，不参与店铺报价和库存统计。
+
+## AI 会员月付还是年付？
+
+月费 20、年费 180 时，9 个月持平。只用半年，月付节省 60。用满全年，年付节省 60。可以用[订阅费用计算器](https://aibij.top/monthly/?utm_source=github&utm_medium=readme&utm_campaign=annual)替换成自己的价格，计算分界点。
 
 ## 示例 · 一次对账
 
@@ -67,6 +71,10 @@ node preview.cjs
 | [tests](tests) | 成本计算回归用例 |
 
 公开版保留核心功能。运营联系页使用官网链接，不含生产部署脚本、账号配置、收款图或历史发布文件。已有项目的域名和 canonical 指向 aibij.top。
+
+## How to use
+
+Compare ChatGPT, Claude and Gemini subscription plans or estimate OpenAI, Anthropic, Google and DeepSeek API costs from token usage. The calculators run locally in the browser and require no API key. See the [pricing logic](dist/api-prices/pricing.js) and [tests](tests/pricing.cjs).
 
 ## 反馈与使用边界
 
