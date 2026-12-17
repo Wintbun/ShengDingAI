@@ -1,0 +1,15 @@
+node_modules/
+.env*
+.edgeone/
+.tef_dist/
+.openai/
+releases/
+dist/tips/
+dist/*/index.html
+!dist/about/index.html
+!dist/guides/index.html
+!dist/api-prices/index.html
+dist/sitemap.xml
+dist/robots.txt
+*.zip
+*.log
