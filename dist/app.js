@@ -7,8 +7,9 @@ const logo=d=>d[0]=='heygen'?'<span class="hey">H</span>':`<img alt="" src="${d[
 const val=p=>p[1]??(p[2]?p[2]/12:p[3]),sym=d=>d[7]?'¥':'$',num=x=>+x.toFixed(2)
 const cny=(d,p)=>!d[7]&&val(p)&&!fx?null:num(val(p)*(d[7]?1:fx)),fee=(d,p)=>!val(p)?'免费':(p[3]?'约 ':'')+sym(d)+num(val(p))+(p[1]?'/月':'/月 · 年付')
 const url=d=>'https://'+d[5],source=d=>d[7]?'https://apps.apple.com/cn/app/id'+d[7]:url(d)
-const link=(u,t,c='')=>`<a href="${u}" target="_blank" rel="noopener noreferrer" class="${c}">${t}</a>`
-const go=d=>referrals[d[0]]?link(referrals[d[0]],'官网 · 推广','primary'):link(url(d),'访问官网','primary')
+const link=(u,t,c='',rel='noopener noreferrer')=>`<a href="${u}" target="_blank" rel="${rel}" class="${c}">${t}</a>`
+const referral=d=>{try{const u=new URL(referrals[d[0]]);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null}catch{return null}}
+const go=d=>referral(d)?link(referral(d),'官网 · 推广','primary','sponsored nofollow noopener noreferrer'):link(url(d),'访问官网','primary')
 let activeDialog=null
 function show(s,refresh=null){activeDialog=refresh;$('bodybox').innerHTML=s;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
 function readPlatform(){
@@ -62,7 +63,7 @@ function channel(d){
 const key=d[0]==='perplexity'?'other':directGoods[d[0]]?d[0]:null
 return key?'<a class="buyEntry" href="/channels/#'+key+'">购买渠道</a>':''
 }
-function detail(i){let d=items[i];show(`<h3>${logo(d)}<a href="${d[0]==='openai'?'chatgpt':d[0]}/index.html">${d[1]}</a></h3><p>${d[6]}</p>`+d[4].map(p=>`<div class="row"><strong style="font-size:17px">${p[0]}</strong><div>${fee(d,p)}${p[2]?'<br>年付 '+sym(d)+p[2]+(p[1]?' · 每年省 '+sym(d)+(12*p[1]-p[2]):''):''}<br><small>${cny(d,p)===null?'暂无人民币汇率':val(p)?'月均约 ¥'+cny(d,p):'用量以官网为准'}</small></div></div>`).join('')+`<p class="meta">${d[7]?'中国大陆 iOS 内购价，付费月价为连续包月价。':'海外参考价，各地税费和服务范围可能不同。'}${referrals[d[0]]?'推广链接可能为本站带来佣金。':''}</p><div class="row">${link(source(d),'核对价格来源')}${go(d)}</div>${channel(d)?'<div class="row"><small>第三方商家 · 非官方</small>'+channel(d)+'</div>':''}${d[7]?'':'<small>'+rateLabel()+'</small>'}`,()=>detail(i))}
+function detail(i){let d=items[i];show(`<h3>${logo(d)}<a href="${d[0]==='openai'?'chatgpt':d[0]}/index.html">${d[1]}</a></h3><p>${d[6]}</p>`+d[4].map(p=>`<div class="row"><strong style="font-size:17px">${p[0]}</strong><div>${fee(d,p)}${p[2]?'<br>年付 '+sym(d)+p[2]+(p[1]?' · 每年省 '+sym(d)+(12*p[1]-p[2]):''):''}<br><small>${cny(d,p)===null?'暂无人民币汇率':val(p)?'月均约 ¥'+cny(d,p):'用量以官网为准'}</small></div></div>`).join('')+`<p class="meta">${d[7]?'中国大陆 iOS 内购价，付费月价为连续包月价。':'海外参考价，各地税费和服务范围可能不同。'}${referral(d)?'「官网 · 推广」为推广链接，经此订阅本站可能获得佣金，不影响你的价格，也不参与报价排序。':''}</p><div class="row">${link(source(d),'核对价格来源')}${go(d)}</div>${channel(d)?'<div class="row"><small>第三方商家 · 非官方</small>'+channel(d)+'</div>':''}${d[7]?'':'<small>'+rateLabel()+'</small>'}`,()=>detail(i))}
 function compare(){let data=chosen.map(i=>items[i]),ps=chosen.map((i,j)=>data[j][4][plans[i]]),row=(name,fn)=>'<tr><th>'+name+'</th>'+data.map((d,j)=>'<td>'+fn(d,ps[j],j,chosen[j])+'</td>').join('')+'</tr>'
 show('<h2>套餐对比</h2><div class="scroll"><table>'+row('工具',d=>d[1])+row('套餐',(d,p,j,i)=>`<select aria-label="${d[1]}套餐" onchange="plans[${i}]=+this.value;compare()">${d[4].map((x,k)=>`<option value="${k}" ${x===p?'selected':''}>${x[0]}</option>`).join('')}</select>`)+row('月均',(d,p)=>cny(d,p)===null?fee(d,p):'¥'+cny(d,p))+row('原价',fee)+row('年付',(d,p)=>p[2]?sym(d)+p[2]:'未收录')+row('用途',d=>d[2])+row('操作',(d,p,j,i)=>link(source(d),'核价')+`<br><button onclick="pick(${i});chosen.length?compare():modal.close()">移除</button>`)+'</table></div><p>'+(data.some((d,j)=>cny(d,ps[j])===null)?'暂无汇率，无法合计人民币金额':'全部订阅月均约 ¥'+num(data.reduce((s,d,j)=>s+cny(d,ps[j]),0)))+'</p><small>年付需一次支付全年费用。月付套餐按月价计算，切换套餐可重新估算。</small><p class="meta">'+rateLabel()+'</p>',compare)}
 
@@ -81,7 +82,7 @@ function info(){
  show(`<h2>汇率与价格说明</h2><p>${rateLabel()}</p><button class="primary" onclick="refreshFx()" ${updating?'disabled':''}>${updating?'正在刷新…':'刷新汇率'}</button>
  <p>${provider} · 页面打开时获取，停留期间每分钟刷新。时间为北京时间，获取时间不代表市场成交时间。</p>
  <p>主接口不可用时，优先使用 15 分钟内的缓存，其次使用标明日期的日参考价。没有有效汇率时保留美元原价，人民币预算筛选不含未换算的付费套餐。</p>
- <p>实际扣款以发卡行或支付平台结算为准。汇率与收藏保存在本机，查询汇率时不发送收藏信息。</p><p>2026 年 12 月 16 日人工核对。默认展示代表套餐，预算筛选展示符合条件的首个收录套餐。月均价按原币换算，年卡除以 12，不含额外税费。</p><p>本站不代充、不收款。标有「推广」的链接可能产生佣金，不影响默认排序。购买前请确认所在地区支持情况与自动续费条件。</p>`,info)}
+ <p>实际扣款以发卡行或支付平台结算为准。汇率与收藏保存在本机，查询汇率时不发送收藏信息。</p><p>海外官方套餐于 2026 年 12 月 23 日人工核对，国内套餐核对日期见各详情页。默认展示代表套餐，预算筛选展示符合条件的首个收录套餐。月均价按原币换算，年卡除以 12，不含额外税费。</p><p>本站不代充、不收款。标有「推广」的链接可能产生佣金，不影响你的购买价格，报价排名不售卖、不受佣金影响。购买前请确认所在地区支持情况与自动续费条件。</p>`,info)}
 function guide(){show('<h2>省钱指南</h2><b>偶尔写作或整理资料</b><p>先用腾讯元宝整理材料，或用 DeepSeek 推理。遇到用量限制再考虑订阅。不要向公共工具上传敏感文件。</p><b>短期项目选月付还是年付？</b><p>Claude Pro 用 10 个月和年付同为 200 美元。只用一学期可按月订阅，项目结束前检查续费日期。</p><b>只用一个月也要留意续费</b><p>豆包标准版连续包月比单月便宜 12 元，但多续一次会多付 68 元。记得在原支付渠道管理订阅。</p><button class="primary" onclick="modal.close();home(1)">看看免费工具</button>')}
 let frame;$('query').oninput=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(render)}
 $('budget').onchange=$('sort').onchange=render
