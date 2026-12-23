@@ -20,7 +20,12 @@ module.exports=paths=>{
   const url=root+path
   const site={'@type':'WebSite','@id':root+'#website',name:'省订 AI',alternateName:'ShengDingAI',url:root,inLanguage:'zh-CN'}
   const page={'@type':path==='about/'?'AboutPage':'WebPage','@id':url+'#page',url,name:title,description:desc,inLanguage:'zh-CN',isPartOf:{'@id':site['@id']},relatedLink:repo}
-  const graph=path?[page,{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'省订 AI',item:root},{'@type':'ListItem',position:2,name:title.split(/[｜|]/)[0].trim(),item:url}]}]:[site,page,{'@type':'SoftwareSourceCode',name:'ShengDingAI',codeRepository:repo,programmingLanguage:'JavaScript',url:repo}]
+  const faq=path==='guides/'?{'@type':'FAQPage',mainEntity:[
+   {'@type':'Question',name:'ChatGPT Plus 多少钱一个月？',acceptedAnswer:{'@type':'Answer',text:'截至2026年12月23日，ChatGPT Plus 官方价为每月20美元，Go为每月8美元，Pro分每月100、200、500美元三档，个人档均为月付。'}},
+   {'@type':'Question',name:'Gemini 会员多少钱一个月？',acceptedAnswer:{'@type':'Answer',text:'截至2026年12月23日，Google AI Plus每月4.99美元，AI Pro（原Gemini Advanced）每月19.99美元，AI Ultra为每月99.99或199.99美元，美国区价格。'}},
+   {'@type':'Question',name:'为什么没有看到近 7 天走势？',acceptedAnswer:{'@type':'Answer',text:'走势由当前浏览器观察到的同类最低有货价生成，记录不足时不绘图。'}}
+  ]}:null
+  const graph=path?[page,...(faq?[faq]:[]),{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'省订 AI',item:root},{'@type':'ListItem',position:2,name:title.split(/[｜|]/)[0].trim(),item:url}]}]:[site,page,{'@type':'SoftwareSourceCode',name:'ShengDingAI',codeRepository:repo,programmingLanguage:'JavaScript',url:repo}]
   const tags='<!--seo--><meta property="og:type" content="website"><meta property="og:site_name" content="省订 AI"><meta property="og:title" content="'+title+'"><meta property="og:description" content="'+desc+'"><meta property="og:url" content="'+url+'"><meta name="twitter:card" content="summary"><script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')+'</script><!--endseo-->'
   html=html.replace(/<meta name="description" content="[^"]*">/g,'').replace(/<title>.*?<\/title>/,'<title>'+title+'</title><meta name="description" content="'+desc+'">'+tags)
   if(path==='api-prices/'){
