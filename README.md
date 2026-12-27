@@ -4,18 +4,33 @@
 
 **AI 订阅比价与 API 费用计算器 · AI subscription comparison & LLM cost calculator**
 
-[在线比价](https://aibij.top/) · [月付年付计算器](https://aibij.top/monthly/) · [API 计算器](https://aibij.top/api-prices/) · [使用指南](https://aibij.top/guides/) · [价格纠错](https://github.com/Wintbun/ShengDingAI/issues/new?template=price.md) · [交流社区](https://aibij.top/about/#qq)
+[在线比价](https://aibij.top/) · [月付年付计算器](https://aibij.top/monthly/?utm_source=github&utm_medium=readme&utm_campaign=annual&utm_content=top) · [API 计算器](https://aibij.top/api-prices/) · [使用指南](https://aibij.top/guides/) · [价格纠错](https://github.com/Wintbun/ShengDingAI/issues/new?template=price.md) · [交流社区](https://aibij.top/about/#qq)
 
 </div>
 
 省订 AI 是一个中文 AI 价格比较工具。可以查询 ChatGPT、Claude、Gemini 等产品的公开订阅价格，核对渠道库存，也可以用自己的用量账单估算模型调用成本。无需注册或填写 API 密钥。
+
+## AI 会员用几个月，年付才省钱？
+
+年付打了七五折，只用半年却会多花 60 元。为什么？假设月付 20 元，全年一次付 180 元，套餐权益相同，月付可随时停订。
+
+| 一年内实际使用 | 按月付费 | 一次付全年 | 怎么选 |
+| ---: | ---: | ---: | --- |
+| 6 个月 | 120 元 | 180 元 | 月付省 60 元 |
+| 9 个月 | 180 元 | 180 元 | 两种方式同价 |
+| 10 个月 | 200 元 | 180 元 | 年付省 20 元 |
+| 12 个月 | 240 元 | 180 元 | 年付省 60 元 |
+
+年费除以月费，`180 ÷ 20 = 9`。用满 9 个月刚好打平，**从第 10 个月起，年付才更省**。如果月费固定且大于零，只有实际付费月数超过这个比值，年付才有价格优势。
+
+**[打开月付年付计算器，拖动滑块试算 →](https://aibij.top/monthly/?utm_source=github&utm_medium=readme&utm_campaign=annual)** 以上是工具默认示例。换成自己的价格时，请用同一币种的含税结算价，并确认续费规则。
 
 ## 从哪里开始
 
 | 我想做什么 | 入口 | 看哪些信息 |
 | --- | --- | --- |
 | 给个人账号选套餐 | [官方套餐](https://aibij.top/#official) | 月付、年付总额、免费方案和人民币估价 |
-| 比较不同店铺 | [渠道报价](https://aibij.top/channels/) | 同规格报价、库存、质保标注、近 7 天本机记录 |
+| 比较不同店铺 | [渠道报价](https://aibij.top/channels/) | 同规格报价、库存、质保标注、快照更新时间 |
 | 查询某一件商品 | [编号直查](https://aibij.top/channels/#query) | 输入 G 和八位数字组成的完整 16688 编号 |
 | 给开发项目做预算 | [官方 API](https://aibij.top/api-prices/) | OpenAI、Anthropic、Google、DeepSeek 的文本输入和输出价 |
 | 看懂充值优惠 | [中转成本](https://aibij.top/api-prices/#relay) | 自填充值金额、到账额度和扣费倍率 |
@@ -25,11 +40,7 @@
 
 [邮箱](https://aibij.top/channels/?platform=邮箱) · [接码](https://aibij.top/channels/?platform=接码) · [其他](https://aibij.top/channels/?platform=其他)
 
-从 49 家指定店铺分 10 批读取商品。按品牌和收件方式筛选，链接可保留所选类型。店铺匹配数按实时响应去重计数。短信按段资费和邮箱官方价目单独展示，不参与店铺报价和库存统计。
-
-## AI 会员月付还是年付？
-
-月费 20、年费 180 时，9 个月持平。只用半年，月付节省 60。用满全年，年付节省 60。可以用[订阅费用计算器](https://aibij.top/monthly/?utm_source=github&utm_medium=readme&utm_campaign=annual)替换成自己的价格，计算分界点。
+仓库公开版从 49 家指定店铺分 10 批读取商品。线上站点使用公开报价快照并分批刷新，覆盖范围和更新时间以页面为准。按品牌和收件方式筛选，链接可保留所选类型。店铺匹配数按实时响应去重计数。短信按段资费和邮箱官方价目单独展示，不参与店铺报价和库存统计。
 
 ## 示例 · 一次对账
 
@@ -80,6 +91,6 @@ Compare ChatGPT, Claude and Gemini subscription plans or estimate OpenAI, Anthro
 
 请先看[贡献说明](CONTRIBUTING.md)。反馈价格请注明公开来源、商品编号、币种、时间和规格。请勿公开账号、支付记录或 API 密钥。
 
-本站不代收订阅款，不为第三方渠道担保。优先选择官方订阅。欢迎通过[支持页面](https://aibij.top/about/#support)参与维护。
+线上站点单独标注省订自营和推广链接，自营订单在链动结算，部分推广链接可能带来佣金。本站不为第三方渠道担保。优先选择官方订阅。欢迎通过[支持页面](https://aibij.top/about/#support)参与维护。
 
 图标遵循 [LobeHub MIT 许可](dist/icons-license.txt)。各品牌归其权利人所有。项目其余代码保留权利，未另行授予商业再发布许可。
